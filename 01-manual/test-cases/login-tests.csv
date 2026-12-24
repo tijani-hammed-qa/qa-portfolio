@@ -1,0 +1,9 @@
+ID,Title,Preconditions,Steps,Test Data,Expected,Actual,Status
+TC-L01,Valid login shows inventory,Logged out,"1) Open site 2) Enter user and password 3) Click Login","standard_user / secret_sauce",Inventory page opens,Inventory page opened,Pass
+TC-L02,Wrong password is rejected,Logged out,"1) Open site 2) Enter user and wrong password 3) Click Login","standard_user / wrong_pass","Error: Username and password do not match any user in this service","Epic sadface: Username and password do not match any user in this service",Pass
+TC-L03,Empty username is rejected,Logged out,"1) Leave username empty 2) Enter password 3) Click Login","(empty) / secret_sauce",Error says username is required,"Epic sadface: Username is required",Pass
+TC-L04,Empty password is rejected,Logged out,"1) Enter user 2) Leave password empty 3) Click Login","standard_user / (empty)",Error says password is required,"Epic sadface: Password is required",Pass
+TC-L05,Locked-out user cannot log in,Logged out,"1) Enter locked user and password 2) Click Login","locked_out_user / secret_sauce",Error says the user is locked out,"Epic sadface: Sorry, this user has been locked out.",Pass
+TC-L06,Leading space in username,Logged out,"1) Enter space then username 2) Enter password 3) Click Login"," standard_user / secret_sauce",Rejected because username does not match,"Epic sadface: Username and password do not match any user in this service",Pass
+TC-L07,Uppercase username,Logged out,"1) Enter STANDARD_USER 2) Enter password 3) Click Login","STANDARD_USER / secret_sauce",Rejected because usernames are case-sensitive,"Epic sadface: Username and password do not match any user in this service",Pass
+TC-L08,300-character username,Logged out,"1) Paste 300 letters 2) Enter password 3) Click Login","300 x a / secret_sauce",Clear error; page stays stable,"Epic sadface: Username and password do not match any user in this service; page stayed stable",Pass
